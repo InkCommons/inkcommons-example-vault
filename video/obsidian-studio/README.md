@@ -1,0 +1,61 @@
+# InkCommons in Obsidian
+
+This silent, English-language preview follows four real notes in a disposable Obsidian vault. The Rust writing engine supplies pressure and timing. A recording driver sends synthetic pen events to the drawing editor. The six greetings are saved in one InkML attachment and played back by seeking the plugin's replay slider at 40 ms intervals. The camera records the resulting frames, so the video does not measure application latency.
+
+| Start | Scene |
+| --- | --- |
+| 00:00 | Use the ribbon button, write InkCommons and save the title. |
+| 00:08 | Replay French, English, Spanish, Greek, Arabic and Japanese greetings. |
+| 00:26 | Connect a source, resistor and LED. Add a Mermaid flowchart, import a synthetic board layout and mark TP1. |
+| 00:52 | Run the AnyWidget Instruments Industrial dashboard with simulated data. |
+| 00:58 | Insert a static snapshot into Obsidian, annotate the temperature and target, then reopen the saved SVG. |
+
+The dashboard runs separately in Chromium. Its instruments receive deterministic samples through the project's own browser test host. The imported PNG stays fixed. The handwritten marks and highlight remain individually editable in the development build.
+
+## Recording environment
+
+Use local development builds. A stock installation with the same version number may lack the image and Mermaid controls. This directory contains no plugin bundle or renderer.
+
+- Obsidian 1.15.1 for Linux, Xvfb, English UI, 1600 × 800 content area.
+- Node 24.7.0, Playwright 1.63.0 with Chromium and jsdom 26.1.0.
+- Python 3 with Pillow, Inter OTF fonts and FFmpeg with libx264.
+- Sibling checkout of inkcommons-obsidian at 14e4165 with the local Mermaid renderer enabled. The recorded main.js has SHA-256 `2b769753c4e09ecaad00c2f6ba2b6cc23c6f3ae87b24794d53a8c2fc90625b65`.
+- Sibling checkout of inkcommons-core at 8f54eb2 with dist/index.js built.
+- InkCommons Cursive f4fa4d8 via the writing systems WebAssembly module from the website at 876bbd4. The recorded module has SHA-256 `57d6f4ce8e254fd454459a4fa95df8dd8e20078a7aef920af75f0cd0b154a24c`. The default website checkout is a sibling named inkcommons-site-size.
+- AnyWidget Instruments Industrial at 006e8f0 with its frontend built under src/anywidget_instruments/static. The dashboard uses e2e/host/reactor.html. See AnyWidget-LICENSE.txt.
+
+## Record locally
+
+Run from this directory in a Bash shell. Set OBSIDIAN_BIN to the Linux executable if it differs from the default in launch.sh. Use AWI_DIR to locate the instruments checkout, INK_WASM for engine.wasm, INK_ASSETS for the website assets directory and INTER for the font directory. Use a fresh, private output directory. The launch script loads the local plugin, and prepare.cjs enables it after checking the exact temporary vault path.
+
+```bash
+set -e
+export W="$(mktemp -d "$HOME/inkcommons-video-XXXXXX")"
+export NODE_PATH="$PWD/../../../inkcommons-core/node_modules:$PWD/../../../inkcommons-obsidian/node_modules"
+node engine.cjs
+node instruments.cjs
+bash launch.sh >"$W/obsidian.log" 2>&1 &
+for i in {1..60}; do
+  if test -s "$W/current" && test -s "$(cat "$W/current")/config/obsidian/DevToolsActivePort"; then
+    break
+  fi
+  sleep 1
+done
+node prepare.cjs
+node words.cjs
+node greetings.cjs
+node circuit.cjs
+node reactor.cjs
+python3 package.py
+python3 edit.py
+```
+
+Close the disposable app after recording by running the following command in the same shell. The connection helper checks the temporary vault path before running any action.
+
+```bash
+node -e 'require("./connect.cjs")(async ({p}) => p.evaluate(() => { setTimeout(() => window.close(), 100) }))'
+```
+
+The movie is saved as InkCommons-Obsidian.mp4 in W. To inspect selected frames without encoding, use `STILLS=1 python3 edit.py`. Check the crops in frame_for after changing scene timing or the display layout.
+
+The archive InkCommons-Field-Notebook.zip includes the linked attachments, notes and license text. The packager verifies the pressure and time channels, embedded PNG bytes, editable Mermaid source, highlighter marks and six connected pins before exporting. A separate take can be selected with SESSION_1 through SESSION_4, each pointing to a session directory created by launch.sh. No settings, plugins, raw frames or app profiles are included. Nothing in these scripts publishes the recordings.
