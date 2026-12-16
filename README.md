@@ -15,3 +15,5 @@ The sample and repository are available under the [MIT license](LICENSE).
 ## Mermaid prototype
 
 The local **Mermaid schematic** example is the drawing used in the prototype demonstration. It combines connected shapes, a Mermaid flowchart, handwriting and highlighting. It requires the experimental Mermaid development build; the published plugin does not yet support editing this object.
+
+**LED indicator** is a second local prototype combining connected electrical symbols, an embedded PNG with handwritten annotation, and an editable Mermaid flowchart. It also requires the experimental development build.
