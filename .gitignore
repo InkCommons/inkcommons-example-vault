@@ -1,2 +1,4 @@
 .obsidian/
 .DS_Store
+/video/industrial-plugin/build/
+/video/industrial-plugin/__pycache__/
