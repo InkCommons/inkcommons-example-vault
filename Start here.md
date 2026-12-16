@@ -17,3 +17,7 @@ Open this note in editing mode, place the cursor below, and click the pencil in 
 ## Field notebook
 
 Open [[Field notebook]] to replay six greetings, inspect a circuit and explore a simulated instrument panel.
+
+## Editable diagrams
+
+Open [[Mermaid schematic]] to edit a flowchart or [[LED indicator]] to annotate a circuit board. Use Reading view with InkCommons 0.6.0 or later.

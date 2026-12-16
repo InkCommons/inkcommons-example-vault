@@ -7,6 +7,6 @@
 3. [[03 LED indicator]] — Explore the circuit, Mermaid flowchart and annotated board.
 4. [[04 Batch reactor]] — Read the handover notes on a simulated AnyWidget Instruments Industrial dashboard.
 
-Use Reading view for the two SVG drawings. The [0.6 preview](https://inkcommons.github.io/obsidian/#beta) adds the diagram and image tools. Work on a copy when testing.
+Use Reading view for the two SVG drawings. Use [InkCommons 0.6.0 or later](https://inkcommons.github.io/obsidian/#install) for the diagram and image tools. Work on a copy when testing.
 
 To try cursive typing, create a new note, switch to Live Preview, run **InkCommons: Toggle cursive typing in Live Preview**, and type a sentence. The six greetings above are recorded strokes. The typing preview uses a Latin handwriting model.

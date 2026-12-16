@@ -1,7 +1,7 @@
 # Mermaid schematic
 
-This synthetic example combines connected shapes, a Mermaid flowchart, handwriting and highlighting. Open the drawing in the experimental InkCommons editor to inspect its editable objects and Mermaid source.
+This synthetic example combines connected shapes, a Mermaid flowchart, handwriting and highlighting.
 
-This example requires the local Mermaid development build; it is not supported by the published plugin yet.
+In Reading view, click the pencil and expand **More tools**. Choose **Select**, click the flowchart, then choose **Mermaid** to edit its source. Try changing a label in a copy of the drawing.
 
 [[mermaid-schematic.svg]]
