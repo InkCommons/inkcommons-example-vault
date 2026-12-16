@@ -1,6 +1,6 @@
 # InkCommons industrial video preview
 
-This folder builds the local, silent English-language concept preview. It starts with an illustrative cursive animation, shows a synthetic InkCommons editor session and pressure replay, then places an industrial simulation in context. The industrial section uses a static documentation image; it does not claim a live connection between applications. The handwriting animation is generated from a typeface and is not a recorded pen gesture.
+This folder builds the local, silent English-language concept preview. It starts with an illustrative cursive animation, shows a synthetic InkCommons editor session and pressure replay, then places an industrial simulation in context. The industrial section uses a static documentation image; it does not claim a live connection between applications. The default animation uses a typeface. The optional vector mode follows synthetic pen trajectories from InkCommons Cursive.
 
 ## Build
 
@@ -20,7 +20,20 @@ For example:
 INK_VIDEO_TEXT='Industrial notes' video/industrial-plugin/render.sh /tmp/industrial-notes.mp4
 ```
 
-The opening uses the unmodified Marelle 2 typeface, distributed under the SIL Open Font License 1.1; the license is included in `assets/Marelle-LICENSE.txt`. Its forms are rendered and transformed for the illustrative animation. The stored editor video and reactor image are synthetic demonstration material. No file in this folder publishes anything.
+The default opening uses the unmodified Marelle 2 typeface, distributed under the SIL Open Font License 1.1; the license is included in `assets/Marelle-LICENSE.txt`. Its forms are rendered and transformed for the illustrative animation. The stored editor video and reactor image are synthetic demonstration material. No file in this folder publishes anything.
+
+## French cursive title
+
+To use pressure and timing from the vector model, build the sibling checkout and run from the example vault root.
+
+```sh
+cargo build --release --manifest-path ../inkcommons-cursive/Cargo.toml
+PYTHONPATH="$PWD/../inkcommons-cursive/python" INK_CURSIVE_BACKEND=vector \
+  INK_VIDEO_TEXT=InkCommons INK_VIDEO_SEED=7 \
+  video/industrial-plugin/render.sh /tmp/plugin-preview.mp4
+```
+
+This mode needs the versioned French layout API and Pillow renderer. It fits the generated pen motion into the existing title timeline, including pen-up pauses. It accepts the character set listed in the InkCommons Cursive README and fails explicitly for unsupported titles. The two raster modes below are still available.
 
 ## Optional Rust tracing backend
 

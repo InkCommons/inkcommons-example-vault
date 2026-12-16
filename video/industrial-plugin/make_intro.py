@@ -9,7 +9,6 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent
 FONT = ROOT / 'assets' / 'Marelle2-Regular.ttf'
@@ -18,6 +17,7 @@ FRAME_SIZE = (1280, 720)
 
 def text_mask(text: str, max_width: int = 1050) -> Image.Image:
     """Shape arbitrary text with contextual cursive ligatures and join disconnected capitals."""
+    from scipy import ndimage
     size = 140
     while size > 24:
         face = ImageFont.truetype(str(FONT), size, layout_engine=ImageFont.Layout.RAQM)
@@ -88,6 +88,7 @@ def text_mask(text: str, max_width: int = 1050) -> Image.Image:
 
 def organic_ink(mask: Image.Image, seed: int = 17) -> np.ndarray:
     """Vary the baseline and slant smoothly; widen vertical strokes for contrast."""
+    from scipy import ndimage
     pixels = np.asarray(mask, dtype=np.uint8)
     # Vary stroke weight smoothly rather than retaining the font's constant width.
     thin = ndimage.minimum_filter(pixels, size=(3, 3))
@@ -168,6 +169,7 @@ def python_skeleton_order(mask: np.ndarray) -> np.ndarray:
 
 def reveal_order(mask: np.ndarray, backend: str = 'python') -> np.ndarray:
     """Assign a progressive time to ink pixels by walking their thinned paths."""
+    from scipy import ndimage
     if backend == 'rust':
         from inkcommons_cursive import trace_skeleton
         order = trace_skeleton(mask)
@@ -183,9 +185,6 @@ def reveal_order(mask: np.ndarray, backend: str = 'python') -> np.ndarray:
 
 def make_frames(text: str, destination: Path, frame_count: int = 150, backend: str = 'python') -> None:
     destination.mkdir(parents=True, exist_ok=True)
-    mask=organic_ink(text_mask(text))
-    order=reveal_order(mask, backend)
-    last=int(order.max())
     regular=os.environ.get('INK_VIDEO_FONT', '/usr/share/fonts/ttf-dejavu/DejaVuSans.ttf')
     bold=os.environ.get('INK_VIDEO_FONT_BOLD', '/usr/share/fonts/ttf-dejavu/DejaVuSans-Bold.ttf')
     base=Image.new('RGB', FRAME_SIZE, '#f4f0e7')
@@ -195,6 +194,20 @@ def make_frames(text: str, destination: Path, frame_count: int = 150, backend: s
     draw.line((78,650,1202,650), fill='#c9c1b6')
     draw.text((80,665), 'ILLUSTRATED HANDWRITING  •  CONCEPT PREVIEW', font=ImageFont.truetype(regular,13), fill='#6d7774')
     ink=Image.new('RGB', FRAME_SIZE, '#111715')
+    if backend == 'vector':
+        from inkcommons_cursive import layout_text
+        from inkcommons_cursive.render import masks
+        points = layout_text(text, seed=int(os.environ.get('INK_VIDEO_SEED', '7')))
+        times = (points[-1].time_ms * min(1., max(0., (i-5)/(frame_count-30)))
+                 for i in range(frame_count))
+        for frame, mask in enumerate(masks(points, times)):
+            picture = base.copy()
+            picture.paste('#111715', (80, 210, 1200, 510), mask)
+            picture.save(destination / f'{frame:04}.png')
+        return
+    mask=organic_ink(text_mask(text))
+    order=reveal_order(mask, backend)
+    last=int(order.max())
     for frame in range(frame_count):
         progress=min(1.0, max(0.0, (frame-5)/(frame_count-30)))
         visible=np.where((order >= 0) & (order <= last*progress), mask, 0).astype(np.uint8)
@@ -206,7 +219,7 @@ def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--text', default='InkCommons', help='Text to animate in the opening')
     parser.add_argument('--output', type=Path, default=ROOT / 'build' / 'frames')
-    parser.add_argument('--backend', choices=['python', 'rust'], default=os.environ.get('INK_CURSIVE_BACKEND', 'python'))
+    parser.add_argument('--backend', choices=['python', 'rust', 'vector'], default=os.environ.get('INK_CURSIVE_BACKEND', 'python'))
     args=parser.parse_args()
     if not args.text.strip():
         parser.error('Text cannot be empty')
