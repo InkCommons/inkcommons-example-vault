@@ -13,3 +13,7 @@ See [[Inline InkML]] for the same sketch stored directly in a note, and [[Demo g
 ## Create your own sketch
 
 Open this note in editing mode, place the cursor below, and click the pencil in the left ribbon or run **InkCommons: Create handwritten sketch** from the command palette.
+
+## Field notebook
+
+Open [[Field notebook]] to replay six greetings, inspect a circuit and explore a simulated instrument panel.
