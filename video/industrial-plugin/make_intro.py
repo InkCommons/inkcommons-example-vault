@@ -128,8 +128,8 @@ def skeletonize(mask: np.ndarray) -> np.ndarray:
     return image[1:-1,1:-1]
 
 
-def reveal_order(mask: np.ndarray) -> np.ndarray:
-    """Assign a progressive time to ink pixels by walking their thinned paths."""
+def python_skeleton_order(mask: np.ndarray) -> np.ndarray:
+    """Assign an illustrative visit order to the skeleton in Python."""
     skeleton=skeletonize(mask)
     coordinates=np.argwhere(skeleton)
     if not len(coordinates):
@@ -163,16 +163,28 @@ def reveal_order(mask: np.ndarray) -> np.ndarray:
                 neighbors=[(y+dy,x+dx) for dy in (-1,0,1) for dx in (-1,0,1) if (dy or dx) and (y+dy,x+dx) in remaining]
                 neighbors.sort(key=lambda p:(p[1],-abs(p[0]-y),p[0]))
                 stack.extend(neighbors)
-    _, nearest=ndimage.distance_transform_edt(~skeleton, return_indices=True)
-    mapped=order[nearest[0],nearest[1]]
-    mapped[mask == 0]=-1
+    return order
+
+
+def reveal_order(mask: np.ndarray, backend: str = 'python') -> np.ndarray:
+    """Assign a progressive time to ink pixels by walking their thinned paths."""
+    if backend == 'rust':
+        from inkcommons_cursive import trace_skeleton
+        order = trace_skeleton(mask)
+    else:
+        order = python_skeleton_order(mask)
+    skeleton = order >= 0
+    _, nearest = ndimage.distance_transform_edt(~skeleton, return_indices=True)
+    mapped = order[nearest[0], nearest[1]]
+    mapped[mask == 0] = -1
     return mapped
 
 
-def make_frames(text: str, destination: Path, frame_count: int = 150) -> None:
+
+def make_frames(text: str, destination: Path, frame_count: int = 150, backend: str = 'python') -> None:
     destination.mkdir(parents=True, exist_ok=True)
     mask=organic_ink(text_mask(text))
-    order=reveal_order(mask)
+    order=reveal_order(mask, backend)
     last=int(order.max())
     regular=os.environ.get('INK_VIDEO_FONT', '/usr/share/fonts/ttf-dejavu/DejaVuSans.ttf')
     bold=os.environ.get('INK_VIDEO_FONT_BOLD', '/usr/share/fonts/ttf-dejavu/DejaVuSans-Bold.ttf')
@@ -194,10 +206,11 @@ def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--text', default='InkCommons', help='Text to animate in the opening')
     parser.add_argument('--output', type=Path, default=ROOT / 'build' / 'frames')
+    parser.add_argument('--backend', choices=['python', 'rust'], default=os.environ.get('INK_CURSIVE_BACKEND', 'python'))
     args=parser.parse_args()
     if not args.text.strip():
         parser.error('Text cannot be empty')
-    make_frames(args.text, args.output)
+    make_frames(args.text, args.output, backend=args.backend)
 
 
 if __name__ == '__main__':

@@ -7,7 +7,7 @@ OUTPUT=${1:-"$WORK/inkcommons-plugin-preview.mp4"}
 TEXT=${INK_VIDEO_TEXT:-InkCommons}
 PYTHON=${PYTHON:-python3}
 mkdir -p "$WORK/frames" "$(dirname -- "$OUTPUT")"
-"$PYTHON" "$ROOT/make_intro.py" --text "$TEXT" --output "$WORK/frames"
+"$PYTHON" "$ROOT/make_intro.py" --text "$TEXT" --backend "${INK_CURSIVE_BACKEND:-python}" --output "$WORK/frames"
 "$PYTHON" "$ROOT/make_cards.py" "$WORK"
 ffmpeg -y -v error -filter_complex_threads 1 \
   -framerate 25 -i "$WORK/frames/%04d.png" \

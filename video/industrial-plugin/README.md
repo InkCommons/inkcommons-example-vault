@@ -21,3 +21,7 @@ INK_VIDEO_TEXT='Industrial notes' video/industrial-plugin/render.sh /tmp/industr
 ```
 
 The opening uses the unmodified Marelle 2 typeface, distributed under the SIL Open Font License 1.1; the license is included in `assets/Marelle-LICENSE.txt`. Its forms are rendered and transformed for the illustrative animation. The stored editor video and reactor image are synthetic demonstration material. No file in this folder publishes anything.
+
+## Optional Rust tracing backend
+
+An experimental sibling checkout of `inkcommons-cursive` can compute the skeleton traversal in Rust. Build it with `cargo build --release`, then set `PYTHONPATH` to its `python` directory and `INK_CURSIVE_BACKEND=rust` when running the script. The default Python implementation remains available while the two prototypes are compared. Both operate on a shaped raster and neither recreates a recorded pen gesture.
