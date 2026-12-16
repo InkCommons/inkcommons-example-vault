@@ -29,11 +29,11 @@ To use pressure and timing from the vector model, build the sibling checkout and
 ```sh
 cargo build --release --manifest-path ../inkcommons-cursive/Cargo.toml
 PYTHONPATH="$PWD/../inkcommons-cursive/python" INK_CURSIVE_BACKEND=vector \
-  INK_VIDEO_TEXT=InkCommons INK_VIDEO_SEED=7 \
+  INK_VIDEO_TEXT=InkCommons INK_VIDEO_HAND=anglaise INK_VIDEO_SEED=7 \
   video/industrial-plugin/render.sh /tmp/plugin-preview.mp4
 ```
 
-This mode needs the versioned French layout API and Pillow renderer. It fits the generated pen motion into the existing title timeline, including pen-up pauses. It accepts the character set listed in the InkCommons Cursive README and fails explicitly for unsupported titles. The two raster modes below are still available.
+Choose `everyday`, `connected` (default), `anglaise`, `ronde` or `manuscript` with `INK_VIDEO_HAND`. This mode needs the v2 French layout API and Pillow renderer. It fits the generated pen motion into the existing title timeline, including pen-up pauses. It accepts the character set listed in the InkCommons Cursive README and fails explicitly for unsupported titles. The two raster modes below are still available.
 
 ## Optional Rust tracing backend
 

@@ -197,7 +197,8 @@ def make_frames(text: str, destination: Path, frame_count: int = 150, backend: s
     if backend == 'vector':
         from inkcommons_cursive import layout_text
         from inkcommons_cursive.render import masks
-        points = layout_text(text, seed=int(os.environ.get('INK_VIDEO_SEED', '7')))
+        points = layout_text(text, seed=int(os.environ.get('INK_VIDEO_SEED', '7')),
+                             hand=os.environ.get('INK_VIDEO_HAND', 'connected'))
         times = (points[-1].time_ms * min(1., max(0., (i-5)/(frame_count-30)))
                  for i in range(frame_count))
         for frame, mask in enumerate(masks(points, times)):
