@@ -11,3 +11,7 @@ An Obsidian vault containing the handwritten sketch used in the [InkCommons for 
 Open **Start here** for the linked drawing, **Inline InkML** for the same drawing stored in a note, and **Demo gallery** for the recorded visual examples. Edit a copy if you want to keep the original example unchanged.
 
 The sample and repository are available under the [MIT license](LICENSE).
+
+## Mermaid prototype
+
+The local **Mermaid schematic** example is the drawing used in the prototype demonstration. It combines connected shapes, a Mermaid flowchart, handwriting and highlighting. It requires the experimental Mermaid development build; the published plugin does not yet support editing this object.
