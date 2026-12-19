@@ -11,9 +11,9 @@ run(async (ctx) => {
     .first();
   await slider.waitFor();
   const end = Number(await slider.getAttribute("max"));
-  if (Math.abs(end - 15280) > 10)
+  if (Math.abs(end - 34805) > 10)
     throw Error("Missing recorded timings " + end);
-  for (let i = 0; i <= 382; i++) {
+  for (let i = 0; i <= 871; i++) {
     await slider.evaluate((el, v) => {
       el.value = v;
       el.dispatchEvent(new Event("input", { bubbles: true }));

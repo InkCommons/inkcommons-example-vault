@@ -22,13 +22,13 @@ captions = [
     ),
     (
         0,
-        "Six greetings in one InkML file",
+        "Ten greetings in one InkML file",
         "Replay the pen strokes with their original timing and pressure.",
     ),
     (
         0,
         "Follow the writing direction",
-        "Arabic runs right to left. The Japanese line runs left to right.",
+        "Arabic and Persian run right to left. Chinese and Japanese columns run top to bottom.",
     ),
     (
         1,

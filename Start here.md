@@ -16,7 +16,7 @@ Open this note in editing mode, place the cursor below, and click the pencil in 
 
 ## Field notebook
 
-Open [[Field notebook]] to replay six greetings, inspect a circuit and explore a simulated instrument panel.
+Open [[Field notebook]] to replay ten greetings, inspect a circuit and explore a simulated instrument panel.
 
 ## Editable diagrams
 
