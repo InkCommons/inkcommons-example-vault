@@ -19,7 +19,7 @@ def check_drawing(data, index):
     if index < 3:
         channels = {c.get("name") for c in root.findall(".//{*}channel")}
         assert {"X", "Y", "F", "T"} <= channels
-        assert len(root.findall(".//{*}trace")) == (2 if index == 1 else 43)
+        assert len(root.findall(".//{*}trace")) == (2 if index == 1 else 120)
         return
     shapes = json.loads(root.find("{*}metadata[@id='pwo-drawing']").text)["shapes"]
     (image,) = [s for s in shapes if s["kind"] == "image"]
@@ -63,7 +63,7 @@ Open this folder as a vault and enable InkCommons to replay the first two notes.
 The pen input was generated with InkCommons Cursive.
 
 - [[01 InkCommons]] — the opening title
-- [[02 Greetings]] — six greetings with pressure and timing
+- [[02 Greetings]] — ten greetings, horizontal and vertical, with pressure and timing
 - [[03 LED indicator]] — circuit, Mermaid source and annotated board
 - [[04 Batch reactor]] — an annotated snapshot from AnyWidget Instruments Industrial
 
@@ -72,6 +72,9 @@ Editing every object requires the preview build used in the video. This vault
 contains no plugins. Keep an original copy before editing with a different build.
 """
 files["AnyWidget-LICENSE.txt"] = (HERE / "AnyWidget-LICENSE.txt").read_bytes()
+# Two greetings derive from KanjiVG and AnimCJK, under their own licences.
+for name in ("CREDITS.md", "ARPHICPL.TXT"):
+    files["Ink/Greetings-" + name] = (HERE / "greetings-data" / name).read_bytes()
 with ZipFile(archive, "w", ZIP_DEFLATED) as z:
     for name, data in files.items():
         z.writestr("InkCommons Field Notebook/" + name, data)

@@ -2,7 +2,7 @@
 
 [Watch the Obsidian demo](https://inkcommons.github.io/obsidian/#demo) · [Download the field notebook](https://github.com/InkCommons/inkcommons-example-vault/releases/download/field-notebook-1/InkCommons-Field-Notebook.zip) · [Get the MP4](https://github.com/InkCommons/inkcommons-example-vault/releases/download/field-notebook-1/InkCommons-Obsidian.mp4)
 
-The [field notebook](Field%20notebook.md) contains the four notes shown in the film. Replay six greetings, inspect an LED circuit with an editable Mermaid flowchart and read handwritten observations on a simulated reactor dashboard. The film uses a development build and simulated pen input. Use [InkCommons 0.6.0 or later](https://inkcommons.github.io/obsidian/#install) for the drawing tools and optional cursive typing. See the [recording scripts](video/obsidian-studio/) to reproduce the scenes.
+The [field notebook](Field%20notebook.md) contains the four notes shown in the film. Replay ten greetings, including right-to-left and vertical scripts, inspect an LED circuit with an editable Mermaid flowchart and read handwritten observations on a simulated reactor dashboard. The film uses a development build and simulated pen input. Use [InkCommons 0.6.0 or later](https://inkcommons.github.io/obsidian/#install) for the drawing tools and optional cursive typing. See the [recording scripts](video/obsidian-studio/) to reproduce the scenes. The Chinese and Japanese columns in Ink/Greetings.inkml derive from AnimCJK (Arphic Public License) and KanjiVG (CC BY-SA 3.0). Their [credits](video/obsidian-studio/greetings-data/CREDITS.md) list the sources and licences.
 
 ## Pressure examples
 

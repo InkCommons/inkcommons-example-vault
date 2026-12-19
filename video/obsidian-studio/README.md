@@ -1,16 +1,35 @@
 # InkCommons in Obsidian
 
-This silent, English-language preview follows four real notes in a disposable Obsidian vault. The Rust writing engine supplies pressure and timing. A recording driver sends synthetic pen events to the drawing editor. The six greetings are saved in one InkML attachment and played back by seeking the plugin's replay slider at 40 ms intervals. The camera records the resulting frames, so the video does not measure application latency.
+This silent, English-language preview follows four real notes in a disposable Obsidian vault. The Rust writing engine supplies pressure and timing. A recording driver sends synthetic pen events to the drawing editor. The ten greetings are saved in one InkML attachment and played back by seeking the plugin's replay slider at 40 ms intervals. The camera records the resulting frames, so the video does not measure application latency.
 
 | Start | Scene |
 | --- | --- |
 | 00:00 | Use the ribbon button, write InkCommons and save the title. |
-| 00:08 | Replay French, English, Spanish, Greek, Arabic and Japanese greetings. |
-| 00:26 | Connect a source, resistor and LED. Add a Mermaid flowchart, import a synthetic board layout and mark TP1. |
-| 00:52 | Run the AnyWidget Instruments Industrial dashboard with simulated data. |
-| 00:58 | Insert a static snapshot into Obsidian, annotate the temperature and target, then reopen the saved SVG. |
+| 00:08 | Replay French, English, Spanish, Greek, Arabic, Japanese, Korean and Persian greetings, then Traditional Chinese and Japanese in vertical columns. |
+| 00:46 | Connect a source, resistor and LED. Add a Mermaid flowchart, import a synthetic board layout and mark TP1. |
+| 01:12 | Run the AnyWidget Instruments Industrial dashboard with simulated data. |
+| 01:18 | Insert a static snapshot into Obsidian, annotate the temperature and target, then reopen the saved SVG. |
 
 The dashboard runs separately in Chromium. Its instruments receive deterministic samples through the project's own browser test host. The imported PNG stays fixed. The handwritten marks and highlight remain individually editable in the development build.
+
+## Greetings
+
+engine.cjs writes Ink/Greetings.inkml in the canonical form that the plugin can edit. It also writes greetings-data/Greetings.annotated.inkml with the same traces. In that copy each greeting is a `traceGroup` with `truth`, a BCP 47 `language` tag with its script subtag, a `direction` (`ltr`, `rtl` or `vertical-rl`) and a `source` annotation. The plugin shows such a file as preview only, because saving would drop the annotations. `direction` is a proposed annotation, outside InkML profile v1.
+
+| Greeting | Language | Direction | Strokes from |
+| --- | --- | --- | --- |
+| Bonjour le monde ! | fr-Latn | ltr | InkCommons Cursive |
+| Hello, world! | en-Latn | ltr | InkCommons Cursive |
+| ¡Hola, mundo! | es-Latn | ltr | InkCommons Cursive |
+| Καλημέρα | el-Grek | ltr | InkCommons Cursive |
+| مرحبا | ar-Arab | rtl | InkCommons Cursive, dots after the letter group |
+| こんにちは | ja-Hira | ltr | InkCommons Cursive |
+| 환영합니다 | ko-Hang | ltr | InkCommons Cursive, jamo top to bottom and left to right |
+| خوش آمدید | fa-Arab | rtl | InkCommons Cursive, dots and madda after the letter group |
+| 歡迎 | zh-Hant-TW | vertical-rl | AnimCJK, Taiwan standard order |
+| ようこそ | ja-Hira | vertical-rl | KanjiVG |
+
+The vertical cells stay upright and run top to bottom. The Chinese column on the right is written before the Japanese column on its left. The Chinese and Japanese stroke data are pinned in greetings-data. Run `python3 -I greetings-data/extract.py --check` to download the pinned files, check their SHA-256 and compare the extract. See [greetings-data/CREDITS.md](greetings-data/CREDITS.md) for the sources, licences and order checks.
 
 ## Recording environment
 
@@ -58,4 +77,4 @@ node -e 'require("./connect.cjs")(async ({p}) => p.evaluate(() => { setTimeout((
 
 The movie is saved as InkCommons-Obsidian.mp4 in W. To inspect selected frames without encoding, use `STILLS=1 python3 edit.py`. Check the crops in frame_for after changing scene timing or the display layout.
 
-The archive InkCommons-Field-Notebook.zip includes the linked attachments, notes and license text. The packager verifies the pressure and time channels, embedded PNG bytes, editable Mermaid source, highlighter marks and six connected pins before exporting. A separate take can be selected with SESSION_1 through SESSION_4, each pointing to a session directory created by launch.sh. No settings, plugins, raw frames or app profiles are included. Nothing in these scripts publishes the recordings.
+The archive InkCommons-Field-Notebook.zip includes the linked attachments, notes and license texts, including the credits for the vertical greetings. The packager verifies the pressure and time channels, embedded PNG bytes, editable Mermaid source, highlighter marks and six connected pins before exporting. A separate take can be selected with SESSION_1 through SESSION_4, each pointing to a session directory created by launch.sh. No settings, plugins, raw frames or app profiles are included. Nothing in these scripts publishes the recordings.
