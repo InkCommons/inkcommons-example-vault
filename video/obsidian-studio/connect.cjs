@@ -15,7 +15,8 @@ async function run(fn) {
       .pages()
       .find((p) => p.url().startsWith("app://obsidian.md/"));
     if (!p) throw Error("No demonstration window");
-    p.setDefaultTimeout(4500);
+    // Raise STUDIO_TIMEOUT (ms) on a busy machine; it does not change the frames.
+    p.setDefaultTimeout(Number(process.env.STUDIO_TIMEOUT) || 4500);
     await p.waitForFunction(
       (base) => window.app?.vault?.adapter?.basePath === base,
       vault,

@@ -121,7 +121,37 @@ fs.mkdirSync(out, { recursive: true });
       await p.locator("#tic").innerText(),
     );
     assert.match(await p.locator("#tic").innerText(), /64.2/);
-    await p.locator("main").screenshot({ path: W + "/reactor.png" });
+    const png = await p.locator("main").screenshot({ path: W + "/reactor.png" });
+    // Newest sample of the red temperature trace, in snapshot pixels: the
+    // rightmost red pixel off the dashed limit line (the reddest full row).
+    const tip = await p.evaluate(async (src) => {
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      const c = document.createElement("canvas");
+      [c.width, c.height] = [img.width, img.height];
+      const g = c.getContext("2d");
+      g.drawImage(img, 0, 0);
+      const { data } = g.getImageData(0, 0, c.width, c.height),
+        red = [],
+        rows = new Map();
+      for (let y = 60; y < c.height - 60; y++)
+        for (let x = c.width / 2; x < c.width; x++) {
+          const k = 4 * (y * c.width + x);
+          if (data[k] > 170 && data[k + 1] < 110 && data[k + 2] < 110) {
+            red.push([x, y]);
+            rows.set(y, (rows.get(y) || 0) + 1);
+          }
+        }
+      const dash = [...rows].sort((a, b) => b[1] - a[1])[0][0],
+        curve = red.filter(([, y]) => Math.abs(y - dash) > 2),
+        x = Math.max(...curve.map((p) => p[0])),
+        ys = curve.filter((p) => p[0] === x).map((p) => p[1]);
+      return { x, y: (Math.min(...ys) + Math.max(...ys)) / 2, dash };
+    }, "data:image/png;base64," + png.toString("base64"));
+    console.log("trace tip", tip);
+    assert.ok(tip.x > 1000 && tip.y > 190 && tip.y < 260);
+    fs.writeFileSync(W + "/reactor-tip.json", JSON.stringify(tip));
     fs.writeFileSync(out + "/frames.json", JSON.stringify(frames));
   } finally {
     await browser.close();

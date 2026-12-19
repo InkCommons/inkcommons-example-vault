@@ -1,4 +1,5 @@
 const run = require("./connect.cjs"),
+  fs = require("node:fs"),
   camera = require("./camera.cjs"),
   assert = require("node:assert/strict");
 run(async (ctx) => {
@@ -12,6 +13,9 @@ run(async (ctx) => {
       button,
       drag,
       handwriting,
+      written,
+      highlight,
+      arrow,
       line,
       bitmap,
       save,
@@ -53,36 +57,18 @@ run(async (ctx) => {
     }),
     25,
   );
-  await line(
-    [
-      [830, 198],
-      [817, 200],
-      [799, 205],
-      [770, 216],
-      at(1048, 231),
-      at(1067, 210),
-      at(1048, 231),
-      at(1074, 234),
-    ],
-    19,
-  );
-  await handwriting("64.2 °C", 839, 167, 240, 64, 43);
+  // Point from the reading to the newest sample of the red trace. Both ends
+  // come from the ink box of the text and the plotted point.
+  const reading = await written("64.2 °C", 839, 167, 240, 64, 43),
+    [rx] = reading.box(),
+    ry = (reading.level(0) + reading.level(reading.DIGIT_HEIGHT)) / 2;
+  const trace = JSON.parse(fs.readFileSync(W + "/reactor-tip.json", "utf8"));
+  await arrow([rx - 12, ry], at(trace.x, trace.y), 14, 9, -0.12);
   await button("Blue").click();
   await handwriting("Heating up", 819, 93, 298, 58, 50);
   await button("Black").click();
-  await handwriting("Target 70 °C", 813, 277, 296, 62, 56);
-  await tool("highlight");
-  await button("Yellow").click();
-  await line(
-    [
-      [950, 321],
-      [1000, 320],
-      [1041, 319],
-      [1109, 318],
-    ],
-    14,
-  );
-  await tool("free");
+  const target = await written("Target 70 °C", 813, 277, 296, 62, 56);
+  await highlight(target, "70 °C", 14);
   await pointer();
   assert.equal(await stage.getAttribute("viewBox"), "0 0 1200 800");
   await grab(48);
