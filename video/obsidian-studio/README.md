@@ -6,7 +6,7 @@ This silent, English-language preview follows four real notes in a disposable Ob
 | --- | --- |
 | 00:00 | Use the ribbon button, write InkCommons and save the title. |
 | 00:08 | Replay French, English, Spanish, Greek, Arabic, Japanese, Korean and Persian greetings, then Traditional Chinese and Japanese in vertical columns. |
-| 00:46 | Connect a source, resistor and LED. Add a Mermaid flowchart, import a synthetic board layout and mark TP1. |
+| 00:45 | Connect a source, resistor and LED. Add a Mermaid flowchart, import a synthetic board layout and mark TP1. |
 | 01:12 | Run the AnyWidget Instruments Industrial dashboard with simulated data. |
 | 01:18 | Insert a static snapshot into Obsidian, annotate the temperature and target, then reopen the saved SVG. |
 
