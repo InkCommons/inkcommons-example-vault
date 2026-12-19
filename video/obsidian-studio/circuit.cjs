@@ -1,4 +1,5 @@
 const run = require("./connect.cjs"),
+  { layout } = require("./engine.cjs"),
   camera = require("./camera.cjs"),
   assert = require("node:assert/strict");
 run(async (ctx) => {
@@ -13,6 +14,9 @@ run(async (ctx) => {
       button,
       drag,
       handwriting,
+      written,
+      highlight,
+      ink,
       line,
       bitmap,
       save,
@@ -141,31 +145,25 @@ run(async (ctx) => {
     }),
     17,
   );
+  // Lead from the ring to the middle of the label's digits, from its ink box.
+  const label = layout("TP1", tx + 57, ty - 12, 66, 29),
+    [lx] = label.box(),
+    ly = (label.level(0) + label.level(label.DIGIT_HEIGHT)) / 2;
   await line(
     [
       [tx + 21, ty],
-      [tx + 38, ty - 6],
-      [tx + 52, ty - 5],
+      [(tx + 21 + lx - 5) / 2, (ty + ly) / 2 - 3],
+      [lx - 5, ly],
     ],
     8,
   );
-  await handwriting("TP1", tx + 57, ty - 12, 66, 29, 23);
+  await ink(label.strokes, 23);
   hold(15);
   caption(6);
   await button("Blue").click();
   await button("Thickness 2").click();
-  await handwriting("Check the test point", 646, 393, 445, 62, 76);
-  await tool("highlight");
-  await button("Yellow").click();
-  await line(
-    [
-      [885, 430],
-      [960, 431],
-      [1015, 430],
-      [1088, 429],
-    ],
-    14,
-  );
+  const step = await written("Check the test point", 646, 393, 445, 62, 76);
+  await highlight(step, "test point", 14);
   assert.equal(await stage.getAttribute("viewBox"), "0 0 1200 800");
   await tool("free");
   await button("More tools").click();

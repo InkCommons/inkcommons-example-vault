@@ -135,7 +135,9 @@ def frame_for(im, scene, no, caption):
             rect = (48, 300, 856, 704)
         if no == 86:
             rect = (352, 176, 1248, 624)
-        if 166 <= no < 302:
+        # Board close-up from the TP1 ring to the end of the highlight. The
+        # final hold (57 frames) shows the whole sheet again.
+        if 166 <= no < 295:
             rect = (764, 355, 1592, 769)
     if scene == "reactor" and 36 <= no < 235:
         rect = (95, 144, 1505, 849)

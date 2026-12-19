@@ -12,6 +12,8 @@ This silent, English-language preview follows four real notes in a disposable Ob
 
 The dashboard runs separately in Chromium. Its instruments receive deterministic samples through the project's own browser test host. The imported PNG stays fixed. The handwritten marks and highlight remain individually editable in the development build.
 
+The annotations are placed from the ink, not from fixed coordinates. engine.cjs returns the ink box, baseline and body height of each written text. Each highlight spans the lowercase body of its words, or the digit height for numbers and units, and ends 3 units outside the first and last letter, round caps included. The marker uses the widest pen (16 units). It is then sent behind the ink with the editor's Send to back command (Ctrl+[), between two captured frames. The TP1 lead ends at the middle of the label's digits. The temperature arrow runs from the left of the 64.2 °C reading to the newest sample of the red trace, which instruments.cjs finds in the snapshot and saves as reactor-tip.json. The arrow stops 9 units short of that point and ends in a one-stroke head along the shaft.
+
 ## Greetings
 
 engine.cjs writes Ink/Greetings.inkml in the canonical form that the plugin can edit. It also writes greetings-data/Greetings.annotated.inkml with the same traces. In that copy each greeting is a `traceGroup` with `truth`, a BCP 47 `language` tag with its script subtag, a `direction` (`ltr`, `rtl` or `vertical-rl`) and a `source` annotation. The plugin shows such a file as preview only, because saving would drop the annotations. `direction` is a proposed annotation, outside InkML profile v1.
@@ -40,7 +42,7 @@ Use local development builds. A stock installation with the same version number 
 - Python 3 with Pillow, Inter OTF fonts and FFmpeg with libx264.
 - Sibling checkout of inkcommons-obsidian at 14e4165 with the local Mermaid renderer enabled. The recorded main.js has SHA-256 `2b769753c4e09ecaad00c2f6ba2b6cc23c6f3ae87b24794d53a8c2fc90625b65`.
 - Sibling checkout of inkcommons-core at 8f54eb2 with dist/index.js built.
-- InkCommons Cursive f4fa4d8 via the writing systems WebAssembly module from the website at 876bbd4. The recorded module has SHA-256 `57d6f4ce8e254fd454459a4fa95df8dd8e20078a7aef920af75f0cd0b154a24c`. The default website checkout is a sibling named inkcommons-site-size.
+- InkCommons Cursive 4a22591 via its writing systems WebAssembly module, built from the engine checkout with `cargo build --release --example writing_systems --target wasm32-unknown-unknown` and passed with INK_WASM. The recorded module has SHA-256 `d7fb284aae0feb383e68cb92c4a361526ccb6f6f9b12cb81a34abaf52527b22d`. This revision writes acronyms, identifiers and units (LED, TP1, °C) with plain capitals. Without INK_WASM, engine.cjs reads the module from a sibling website checkout named inkcommons-site-size.
 - AnyWidget Instruments Industrial at 006e8f0 with its frontend built under src/anywidget_instruments/static. The dashboard uses e2e/host/reactor.html. See AnyWidget-LICENSE.txt.
 
 ## Record locally
@@ -68,6 +70,8 @@ node reactor.cjs
 python3 package.py
 python3 edit.py
 ```
+
+On a busy machine, set STUDIO_TIMEOUT (in milliseconds, for example 30000) to give Playwright actions more time. It does not change the captured frames.
 
 Close the disposable app after recording by running the following command in the same shell. The connection helper checks the temporary vault path before running any action.
 

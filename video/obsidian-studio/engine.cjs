@@ -11,7 +11,16 @@ const binary = fs.readFileSync(
     ),
 );
 const pen = new WebAssembly.Instance(new WebAssembly.Module(binary)).exports;
+// Engine units: baseline at y = 0, y grows downwards, lowercase body
+// (x-height) 0.42, digits and plain capitals beside them about 0.84.
+const X_HEIGHT = 0.42,
+  DIGIT_HEIGHT = 0.84;
 function write(text, x, y, w, h, flow = 0) {
+  return layout(text, x, y, w, h, flow).strokes;
+}
+// Fit text into a box like write() and keep the geometry needed to place
+// marks from the ink itself: per-letter boxes, baseline and body height.
+function layout(text, x, y, w, h, flow = 0) {
   const payload = Buffer.from(text);
   new Uint8Array(pen.memory.buffer, pen.input(), 512).set(payload);
   const n = pen.generate(payload.length, flow);
@@ -30,8 +39,10 @@ function write(text, x, y, w, h, flow = 0) {
   const scale = Math.min(w / (maxX - minX), h / (maxY - minY)),
     dx = x + (w - scale * (maxX + minX)) / 2,
     dy = y + (h - scale * (maxY + minY)) / 2;
-  const strokes = [];
+  const strokes = [],
+    letters = [];
   for (let i = 0; i < buf.length; i += 6) {
+    letters.push([buf[i + 5], dx + scale * buf[i], dy + scale * buf[i + 1]]);
     if (!buf[i + 4]) strokes.push([]);
     strokes
       .at(-1)
@@ -42,7 +53,25 @@ function write(text, x, y, w, h, flow = 0) {
         buf[i + 3] / buf.at(-3),
       ]);
   }
-  return strokes;
+  const chars = [...text];
+  // Ink box of the characters [from, to), in page units.
+  function box(from = 0, to = chars.length) {
+    const pts = letters.filter(([k]) => k >= from && k < to);
+    if (!pts.length) throw Error("No ink for " + chars.slice(from, to).join(""));
+    const xs = pts.map((p) => p[1]),
+      ys = pts.map((p) => p[2]);
+    return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  }
+  // Character range of a word or phrase, by its first occurrence.
+  function range(part) {
+    const at = text.indexOf(part);
+    if (at < 0) throw Error(part + " not in " + text);
+    const from = [...text.slice(0, at)].length;
+    return [from, from + [...part].length];
+  }
+  // Page y of a height in engine units above the baseline.
+  const level = (units) => dy - scale * units;
+  return { strokes, box, range, level, scale, X_HEIGHT, DIGIT_HEIGHT };
 }
 const notebook = [
   [
@@ -173,5 +202,5 @@ async function prepare() {
   );
   console.log("Prepared", index, "strokes", start - 260, "ms");
 }
-module.exports = { notebook, write };
+module.exports = { notebook, write, layout };
 if (require.main === module) prepare();
