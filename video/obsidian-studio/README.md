@@ -23,7 +23,7 @@ engine.cjs writes Ink/Greetings.inkml in the canonical form that the plugin can 
 | ¡Hola, mundo! | es-Latn | ltr | InkCommons Cursive |
 | Καλημέρα | el-Grek | ltr | InkCommons Cursive |
 | مرحبا | ar-Arab | rtl | InkCommons Cursive, dots after the letter group |
-| こんにちは | ja-Jpan | ltr | InkCommons Cursive |
+| こんにちは | ja-Hira | ltr | InkCommons Cursive |
 | 환영합니다 | ko-Hang | ltr | InkCommons Cursive, jamo top to bottom and left to right |
 | خوش آمدید | fa-Arab | rtl | InkCommons Cursive, dots and madda after the letter group |
 | 歡迎 | zh-Hant-TW | vertical-rl | AnimCJK, Taiwan standard order |
